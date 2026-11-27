@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordre Médical - 212th Attack Battalion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #121722;
+      --bg-card: #161d2b;
+      --bg-card-hover: #1c2536;
+      --accent-orange: #e87a1e;
+      --accent-orange-glow: rgba(232, 122, 30, 0.28);
+      --accent-gold: #f5b041;
+      --accent-blue: #38bdf8;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(232, 122, 30, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(232, 122, 30, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 45%);
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo span {
+      color: var(--accent-orange);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-orange);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(232, 122, 30, 0.12);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-orange);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #ffffff 30%, #e87a1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0 auto 1.1rem;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .hero strong {
+      color: var(--text-primary);
+    }
+
+    .motto-box {
+      margin: 2.25rem auto 0;
+      max-width: 460px;
+      padding: 1.25rem 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      box-shadow: 0 0 28px var(--accent-orange-glow);
+    }
+
+    .motto-box h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-orange);
+      margin-bottom: 0.35rem;
+    }
+
+    .motto-box p {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-header h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 28px;
+      background: var(--accent-orange);
+      border-radius: 3px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 820px;
+      font-size: 1.02rem;
+    }
+
+    /* Presentation Grid */
+    .presentation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.85rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      color: var(--accent-orange);
+      margin-bottom: 0.85rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card strong {
+      color: var(--text-primary);
+    }
+
+    /* Subsections */
+    .subsection-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      margin: 2.5rem 0 1.35rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Specialisations & Medals Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .spe-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(232, 122, 30, 0.15);
+      color: var(--accent-orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .medal-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    /* Armement Cards */
+    .weapon-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .weapon-header h3 {
+      margin-bottom: 0;
+    }
+
+    .weapon-dotation {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+    }
+
+    .spe-variation {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .spe-variation span {
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    /* Commandement Section */
+    .leader-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #161d2b 0%, #111622 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .crown-icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .leader-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .leader-subtitle {
+      color: var(--accent-orange);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .leader-card p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .airo-badge {
+      display: inline-block;
+      background: rgba(245, 176, 65, 0.1);
+      border: 1px solid rgba(245, 176, 65, 0.35);
+      color: var(--accent-gold);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.25rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#accueil" class="logo">212th — <span>Ordre Médical</span></a>
+      <nav>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#presentation">Présentation</a></li>
+          <li><a href="#specialisations">Spécialisations</a></li>
+          <li><a href="#armement">Armement</a></li>
+          <li><a href="#dirigeant">Commandement</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Accueil -->
+  <div id="accueil" class="hero">
+    <div class="badge">212e Bataillon d'Attaque • Corps Médical</div>
+    <h1>Ordre Médical — 212th</h1>
+    <p>
+      Bienvenue sur le portail sécurisé de l'<strong>Ordre Médical</strong>, rattaché au 212e Bataillon d'attaque. À la suite de la dissolution de la Compagnie Dolly, nos médecins sont désormais déployés directement au sein des différentes spécialisations du bataillon.
+    </p>
+    <p>
+      Ce portail centralise l'ensemble des documents opérationnels, des dotations en armement adaptées à chaque unité, des protocoles médicaux ainsi que la structure de commandement en vigueur sur le terrain.
+    </p>
+
+    <div class="motto-box">
+      <h3>Devise de l'unité</h3>
+      <p>« Pro Patria Vigilet »</p>
+    </div>
+  </div>
+
+  <!-- Présentation -->
+  <section id="presentation">
+    <div class="section-header">
+      <h2>Présentation de l'Ordre Médical</h2>
+      <p>Un soutien sanitaire d'élite intégré au cœur de chaque unité opérationnelle du 212e Bataillon d'attaque.</p>
+    </div>
+
+    <div class="presentation-grid">
+      <div class="card">
+        <h3>Mission & Déploiement</h3>
+        <p>
+          L'Ordre Médical s'impose comme un pilier tactique et sanitaire indispensable au sein du 212e Bataillon d'attaque. Conçu pour opérer dans les environnements les plus hostiles et sous un feu ennemi nourri, l'ensemble de nos médecins combine une force de frappe rigoureuse et une excellence médicale sans faille sur le front.
+        </p>
+        <p>
+          Nos soldats sont sélectionnés et formés selon des critères drastiques. Chaque médecin maîtrise non seulement l'art du combat aux côtés des forces du maréchal commander Cody et du général Obi-Wan Kenobi, mais également les techniques de sauvetage d'urgence avancées pour préserver les vies de nos frères d'armes.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Doctrine & Engagements</h3>
+        <p>
+          La doctrine de l'Ordre Médical repose sur la réactivité, la cohésion absolue et le dévouement total. En application stricte du principe de <strong>Pro Patria Vigilet</strong>, chaque médecin maintient une veille permanente et une capacité d'intervention immédiate au sein de son unité d'affectation, peu importe l'ampleur de la menace séparatiste.
+        </p>
+        <p>
+          Désormais répartis entre la <strong>Compagnie Fantôme</strong>, la <strong>E7</strong>, les <strong>ARF</strong> et les <strong>Parjai</strong>, nos praticiens assurent une couverture médicale continue sur tous les théâtres d'opérations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spécialisations & Médailles -->
+  <section id="specialisations">
+    <div class="section-header">
+      <h2>Spécialisations & Médailles</h2>
+      <p>Répartition des médecins dans les divisions du bataillon et décorations internes récompensant l'exemplarité des troupes.</p>
+    </div>
+
+    <h3 class="subsection-title">Affectations par Spécialisation</h3>
+    <div class="grid-4">
+      <div class="card">
+        <span class="spe-tag">Assaut & Ligne</span>
+        <h3>Compagnie Fantôme</h3>
+        <p>Médecins intégrés aux opérations d'assaut et de première ligne, assurant la stabilisation immédiate et le soutien sanitaire sous feu nourri.</p>
+      </div>
+
+      <div class="card">
+        <span class="spe-tag">Opérations Spéciales</span>
+        <h3>Unité E7</h3>
+        <p>Médecins affectés aux missions techniques et sensibles de la E7, formés pour intervenir dans des environnements critiques et à haut risque.</p>
+      </div>
+
+      <div class="card">
+        <span class="spe-tag">Reconnaissance</span>
+        <h3>ARF</h3>
+        <p>Médecins éclaireurs de reconnaissance avancée, mobiles et autonomes, assurant les premiers soins en infiltration et terrain difficile.</p>
+      </div>
+
+      <div class="card">
+        <span class="spe-tag">Aéroporté</span>
+        <h3>Escouade Parjai</h3>
+        <p>Médecins déployés avec les forces Parjai, spécialisés dans les insertions rapides, les assauts verticaux et la prise en charge d'urgence.</p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Décorations & Médailles Internes</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="medal-icon">💊</div>
+        <h3>Médaille du Bacta</h3>
+        <p>Décernée aux Médecins ayant su démontrer des compétences médicales hors pair et une efficacité chirurgicale sur le terrain sous haute tension.</p>
+      </div>
+
+      <div class="card">
+        <div class="medal-icon">🛡️</div>
+        <h3>Médaille de l'Ange de Kamino</h3>
+        <p>Attribuée aux personnels médicaux ayant fait preuve d'une constance et d'un investissement exemplaires au sein de l'Ordre Médical.</p>
+      </div>
+
+      <div class="card">
+        <div class="medal-icon">⭐</div>
+        <h3>Médaille du Soin Interstellaire</h3>
+        <p>La plus haute distinction honorifique, obtenue par l'élément s'étant le plus démarqué et ayant transcendé les limites de l'unité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Armement -->
+  <section id="armement">
+    <div class="section-header">
+      <h2>Armement à disposition</h2>
+      <p>Inventaire officiel des équipements et armements tactiques alloués aux médecins du 212e Bataillon d'attaque, avec ajustements selon la spécialisation d'affectation.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="weapon-header">
+          <h3>DC-15a MK-3</h3>
+          <span class="weapon-dotation">Appui</span>
+        </div>
+        <p>Fusil blaster lourd de précision pour l'appui-feu longue distance et la couverture tactique.</p>
+        <div class="spe-variation">
+          <span>Adaptation Spé :</span> Dotation privilégiée pour la <strong>Compagnie Fantôme</strong> en soutien de ligne.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="weapon-header">
+          <h3>Grappin Tactique</h3>
+          <span class="weapon-dotation">Mobilité</span>
+        </div>
+        <p>Dispositif d'ancrage magnétique haute résistance pour l'escalade rapide et l'abordage.</p>
+        <div class="spe-variation">
+          <span>Adaptation Spé :</span> Équipement clé pour les <strong>Parjai</strong> et les interventions verticales <strong>E7</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="weapon-header">
+          <h3>DC-15s</h3>
+          <span class="weapon-dotation">Standard</span>
+        </div>
+        <p>Blaster compact polyvalent, idéal pour la mobilité en milieu urbain et les combats rapprochés.</p>
+        <div class="spe-variation">
+          <span>Adaptation Spé :</span> Arme principale polyvalente, optimisée pour la reconnaissance <strong>ARF</strong> et la <strong>E7</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="weapon-header">
+          <h3>DC-17</h3>
+          <span class="weapon-dotation">Secondaire</span>
+        </div>
+        <p>Pistolet blaster lourd double, offrant une puissance de feu secondaire redoutable en situation critique.</p>
+        <div class="spe-variation">
+          <span>Adaptation Spé :</span> Dotation commune de secours pour l'ensemble des médecins des quatre spécialisations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commandement -->
+  <section id="dirigeant">
+    <div class="section-header">
+      <h2>Commandement Actuel</h2>
+      <p>Commandement suprême et supervision opérationnelle des médecins du 212e Bataillon d'attaque.</p>
+    </div>
+
+    <div class="leader-card">
+      <div class="crown-icon">👑</div>
+      <h3>Chef des Médecins du 212th Bataillon d'attaque</h3>
+      <div class="leader-subtitle">Direction de l'Ordre Médical</div>
+      <p>
+        En charge de la direction générale des médecins, des directives stratégiques, de la coordination entre la Compagnie Fantôme, la E7, les ARF et les Parjai, ainsi que de l'autorité suprême sur l'ensemble des effectifs, des spécialisations et des protocoles sanitaires du bataillon.
+      </p>
+      <div class="airo-badge">
+        🎖️ <strong>Airo</strong> — Figure emblématique et référence des médecins du 212e Bataillon d'attaque
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 212th Attack Battalion — Ordre Médical. Tous droits réservés.
+  </footer>
+
+</body>
+</html>
